@@ -1,0 +1,28 @@
+# Li-ion Battery Electrolyte Configuration
+
+environment:
+  name: battery_electrolyte
+  electrolyte: LiPF6_EC_DMC
+  concentration: 1.0
+  temperature: 298.15
+  cycling_rate: 1C
+
+transport:
+  lfi_threshold: 0.38
+  electroneutrality: true
+  debye_huckel_extended: true
+
+descriptors:
+  weights:
+    nifp: 0.26
+    dhct: 0.22
+    rkt: 0.20
+    msc: 0.16
+    icfd: 0.10
+    ntii: 0.06
+
+specific:
+  cathode: NMC-811
+  anode: graphite
+  voltage_range: [2.5, 4.3]
+  formation_cycles: 3

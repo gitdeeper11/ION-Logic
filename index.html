@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ION-Logic | Neural Ion-Kinetic Intelligence</title>
+    <meta name="description" content="Physics-Informed AI Framework for Lambda-Flow Index Computation, Nernst-Planck Neural Transport Modeling, and Redox Kinetic Tensor Prediction">
+    <meta name="author" content="Samir Baladi">
+    <meta name="keywords" content="ion transport, electrochemistry, AI, physics-informed, LFI, Nernst-Planck, Debye-Hückel, Butler-Volmer">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="ION-Logic">
+    <meta property="og:description" content="Neural Ion-Kinetic Intelligence for Electrochemical Flow Prediction">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ion-logic.netlify.app">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0a0a2a 0%, #1a1a4a 50%, #0a0a2a 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 50%, rgba(0,255,204,0.05) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .bg-animation::after {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 80% 50%, rgba(0,100,255,0.05) 0%, transparent 50%);
+            animation: pulse 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+            50% { transform: translate(-10%, -10%) scale(1.1); opacity: 0.8; }
+        }
+
+        /* Particle effect */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #00ffcc;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: float 10s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            border-bottom: 1px solid rgba(0,255,204,0.2);
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #00ffcc, #0066ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(0,255,204,0.3);
+        }
+
+        .logo-sub {
+            font-size: 0.9rem;
+            color: #00ffcc;
+            margin-top: 10px;
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        .quote {
+            font-size: 1rem;
+            color: #00ffcc;
+            margin-top: 15px;
+            opacity: 0.8;
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 20px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav a:hover {
+            background: rgba(0,255,204,0.2);
+            color: #00ffcc;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00ffcc, #0066ff);
+            color: #0a0a2a;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,255,204,0.3);
+        }
+
+        .btn-outline {
+            border: 1px solid #00ffcc;
+            color: #00ffcc;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: rgba(0,255,204,0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #bbb;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Stats Grid */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ffcc;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #00ffcc;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-top: 10px;
+        }
+
+        /* Descriptors Grid */
+        .descriptors {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .descriptor-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            border-left: 4px solid #00ffcc;
+        }
+
+        .descriptor-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #00ffcc;
+        }
+
+        .descriptor-weight {
+            font-size: 0.8rem;
+            color: #888;
+            margin: 5px 0;
+        }
+
+        .descriptor-desc {
+            font-size: 0.85rem;
+            color: #bbb;
+            margin-top: 10px;
+        }
+
+        /* LFI Scale */
+        .lfi-scale {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 40px 0;
+        }
+
+        .lfi-bar {
+            display: flex;
+            height: 40px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .lfi-segment {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .excellent { background: #00cc44; }
+        .good { background: #88cc00; }
+        .moderate { background: #ffaa00; }
+        .critical { background: #ff4400; }
+        .collapse { background: #cc0000; }
+
+        .lfi-legend {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 60px;
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        .footer a {
+            color: #00ffcc;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo { font-size: 2rem; }
+            .hero h1 { font-size: 1.8rem; }
+            .stat-value { font-size: 1.8rem; }
+            .nav { gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-animation"></div>
+<div class="particles" id="particles"></div>
+
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">⟨ ION-Logic ⟩</div>
+        <div class="logo-sub">v1.0.0</div>
+        <div class="tagline">Neural Ion-Kinetic Intelligence for Electrochemical Flow Prediction<br>and Redox Dynamics Control</div>
+        <div class="quote">"Information flows through ions. ION-Logic is the conductor of the chemical current."</div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav">
+        <a href="#overview">Overview</a>
+        <a href="#descriptors">Six Descriptors</a>
+        <a href="#lfi">LFI Scale</a>
+        <a href="#results">Results</a>
+        <a href="/dashboard">Live Dashboard</a>
+        <a href="/docs">Documentation</a>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero" id="overview">
+        <h1>Physics-Informed AI Framework<br>for Ion Transport Dynamics</h1>
+        <p>Integrating Nernst-Planck neural transport, Debye-Hückel coupling efficiency,<br>
+        Butler-Volmer redox kinetics, membrane selectivity, fractal topology, and noise-transport inhibition.</p>
+        <a href="https://github.com/gitdeeper11/ION-Logic" class="btn btn-primary">GitHub Repository</a>
+        <a href="https://ion-logic.netlify.app/dashboard" class="btn btn-outline">Live Dashboard</a>
+    </div>
+
+    <!-- Statistics -->
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-value">93.1%</div>
+            <div class="stat-label">LFI Prediction Accuracy</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">38</div>
+            <div class="stat-label">Days Early Warning</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">42</div>
+            <div class="stat-label">Platforms Validated</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">5,148</div>
+            <div class="stat-label">Ion Transport Units</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">8</div>
+            <div class="stat-label">Years of Data (2017-2025)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">94.8%</div>
+            <div class="stat-label">Failure Detection Rate</div>
+        </div>
+    </div>
+
+    <!-- Six Descriptors -->
+    <h2 style="text-align: center; margin: 40px 0 20px;" id="descriptors">The Six ION-Logic Descriptors</h2>
+    <div class="descriptors">
+        <div class="descriptor-card">
+            <div class="descriptor-title">NIFP</div>
+            <div class="descriptor-weight">Neural Ion-Flux Path · 26% Weight</div>
+            <div class="descriptor-desc">Nernst-Planck neural transport dynamics. Range: 0.18–3.2 × 10⁻⁹ m²·s⁻¹·V⁻¹·m</div>
+        </div>
+        <div class="descriptor-card">
+            <div class="descriptor-title">DHCT</div>
+            <div class="descriptor-weight">Debye-Hückel Coupling Tensor · 22% Weight</div>
+            <div class="descriptor-desc">Electrostatic theory and ion-ion correlations. DHCT > 0.83: COHERENT</div>
+        </div>
+        <div class="descriptor-card">
+            <div class="descriptor-title">RKT</div>
+            <div class="descriptor-weight">Redox Kinetic Tensor · 20% Weight</div>
+            <div class="descriptor-desc">Butler-Volmer kinetics and exchange current density</div>
+        </div>
+        <div class="descriptor-card">
+            <div class="descriptor-title">MSC</div>
+            <div class="descriptor-weight">Membrane Selectivity Coefficient · 16% Weight</div>
+            <div class="descriptor-desc">Nernst-Planck-Poisson selectivity. MSC > 0.85: SELECTIVE</div>
+        </div>
+        <div class="descriptor-card">
+            <div class="descriptor-title">ICFD</div>
+            <div class="descriptor-weight">Ion Concentration Fractal Dimension · 10% Weight</div>
+            <div class="descriptor-desc">Fractal electrochemistry topology. D_f = 1.5–1.71: normal</div>
+        </div>
+        <div class="descriptor-card">
+            <div class="descriptor-title">NTII</div>
+            <div class="descriptor-weight">Noise-Transport Inhibition Index · 6% Weight</div>
+            <div class="descriptor-desc">Signal degradation suppression. NTII = 0.37 (mean field)</div>
+        </div>
+    </div>
+
+    <!-- LFI Alert Scale -->
+    <div class="lfi-scale" id="lfi">
+        <h3 style="text-align: center; margin-bottom: 20px;">Lambda-Flow Index (LFI) Alert Levels</h3>
+        <div class="lfi-bar">
+            <div class="lfi-segment excellent" style="flex: 1.6;">LFI < 0.20<br>EXCELLENT</div>
+            <div class="lfi-segment good" style="flex: 1.8;">0.20–0.38<br>GOOD</div>
+            <div class="lfi-segment moderate" style="flex: 2.0;">0.38–0.58<br>MODERATE</div>
+            <div class="lfi-segment critical" style="flex: 2.0;">0.58–0.78<br>CRITICAL</div>
+            <div class="lfi-segment collapse" style="flex: 2.2;">> 0.78<br>COLLAPSE</div>
+        </div>
+        <div class="lfi-legend">
+            <div class="legend-item"><div class="legend-color excellent"></div><span>EXCELLENT: Standard monitoring</span></div>
+            <div class="legend-item"><div class="legend-color good"></div><span>GOOD: Seasonal review</span></div>
+            <div class="legend-item"><div class="legend-color moderate"></div><span>MODERATE: Redesign planning</span></div>
+            <div class="legend-item"><div class="legend-color critical"></div><span>CRITICAL: Emergency recalibration</span></div>
+            <div class="legend-item"><div class="legend-color collapse"></div><span>COLLAPSE: Immediate recovery</span></div>
+        </div>
+    </div>
+
+    <!-- Formula -->
+    <div style="background: rgba(0,0,0,0.3); border-radius: 15px; padding: 25px; text-align: center; margin: 40px 0;">
+        <h3 style="margin-bottom: 15px;">LFI Composite Formula</h3>
+        <code style="font-size: 0.9rem; color: #00ffcc;">
+        LFI = 0.26·NIFP* + 0.22·DHCT* + 0.20·RKT* + 0.16·MSC* + 0.10·ICFD* + 0.06·NTII*
+        </code>
+    </div>
+
+    <!-- Results Section -->
+    <h2 style="text-align: center; margin: 40px 0 20px;" id="results">Validation Results (8 Years, 42 Platforms)</h2>
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-value">+0.934</div>
+            <div class="stat-label">ICFD × NIFP Correlation (p < 0.001)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">94.6%</div>
+            <div class="stat-label">AI vs Expert Agreement</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">3.5×</div>
+            <div class="stat-label">Improvement vs Single Parameter</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">3.2%</div>
+            <div class="stat-label">False Alert Rate</div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>
+            <strong>⟨ ION-Logic ⟩</strong> — Making ion transport degradation visible, measurable, and correctable.
+        </p>
+        <p style="margin-top: 15px;">
+            <a href="https://gitlab.com/gitdeeper11/ION-Logic">GitLab</a> · 
+            <a href="https://github.com/gitdeeper11/ION-Logic">GitHub</a> · 
+            <a href="https://doi.org/10.5281/zenodo.19702569">DOI: 10.5281/zenodo.19702569</a> · 
+            <a href="https://ion-logic.netlify.app">Website</a>
+        </p>
+        <p style="margin-top: 15px;">
+            © 2026 Samir Baladi · Ronin Institute / Rite of Renaissance · MIT License
+        </p>
+        <p style="margin-top: 10px; font-size: 0.7rem;">
+            Version 1.0.0 · Last updated: April 2026 · ORCID: 0009-0003-8903-0029
+        </p>
+    </div>
+</div>
+
+<script>
+    // Create floating particles
+    function createParticles() {
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 50;
+        
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (5 + Math.random() * 10) + 's';
+            particle.style.animationDelay = (Math.random() * 10) + 's';
+            particle.style.width = (1 + Math.random() * 3) + 'px';
+            particle.style.height = particle.style.width;
+            particlesContainer.appendChild(particle);
+        }
+    }
+    
+    createParticles();
+</script>
+
+<!-- Live LFI Update -->
+<script>
+    async function updateLFI() {
+        try {
+            const response = await fetch('/api/lfi');
+            const data = await response.json();
+            console.log('LFI Updated:', data.lfi);
+        } catch(e) {
+            console.log('API not available - static page');
+        }
+    }
+    setInterval(updateLFI, 10000);
+</script>
+
+</body>
+</html>

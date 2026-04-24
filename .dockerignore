@@ -1,0 +1,59 @@
+# ION-Logic .dockerignore
+
+# Version control
+.git/
+.gitlab/
+.gitignore
+.gitlab-ci.yml
+.pre-commit-config.yaml
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Testing
+.coverage
+.pytest_cache/
+htmlcov/
+.tox/
+tests/
+
+# Documentation
+docs/_build/
+*.md
+!README.md
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data
+data/*.h5
+data/*.csv
+!data/reference/*.csv
+results/
+notebooks/
+
+# Secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Other
+.dockerignore
+Dockerfile
+Makefile
+*.log

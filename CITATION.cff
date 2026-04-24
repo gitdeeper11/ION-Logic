@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use ION-Logic in your research, please cite it as:"
+title: "ION-Logic: Neural Ion-Kinetic Intelligence for Electrochemical Flow Prediction and Redox Dynamics Control"
+authors:
+  - family-names: "Baladi"
+    given-names: "Samir"
+    orcid: "https://orcid.org/0009-0003-8903-0029"
+    affiliation: "Ronin Institute / Rite of Renaissance"
+version: 1.0.0
+doi: 10.5281/zenodo.19702569
+date-released: 2026-04-22
+license: MIT
+repository-code: "https://gitlab.com/gitdeeper11/ION-Logic"
+url: "https://ion-logic.netlify.app"
+keywords: [ion-transport, electrochemistry, physics-informed-ai, nernst-planck]

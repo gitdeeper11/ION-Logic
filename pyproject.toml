@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ion-logic-engine"
+version = "1.0.0"
+description = "ION-Logic: Neural Ion-Kinetic Intelligence for Electrochemical Flow Prediction and Redox Dynamics Control"
+authors = [
+    {name = "Samir Baladi", email = "gitdeeper@gmail.com"},
+]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.11"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.urls]
+"Homepage" = "https://ion-logic.netlify.app"
+"Dashboard" = "https://ion-logic.netlify.app/dashboard"
+"GitHub" = "https://github.com/gitdeeper11/ION-Logic"
+"GitLab" = "https://gitlab.com/gitdeeper11/ION-Logic"
+"DOI" = "https://doi.org/10.5281/zenodo.19702569"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ion_logic*"]
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+addopts = "-v --cov=ion_logic --cov-report=html"

@@ -1,0 +1,35 @@
+# ION-Logic Manifest File
+
+include README.md
+include LICENSE
+include AUTHORS.md
+include CHANGELOG.md
+include CONTRIBUTING.md
+include CODE_OF_CONDUCT.md
+include SECURITY.md
+include CITATION.cff
+include VERSION
+include .env.example
+
+include pyproject.toml
+include requirements.txt
+include requirements-dev.txt
+
+include bin/compute_lfi.py
+include bin/monitor_platform.py
+
+recursive-include ion_logic *.py
+recursive-include tests *.py
+recursive-include examples *.py
+recursive-include scripts *.sh *.py
+recursive-include config *.yaml *.yml
+recursive-include data *.csv *.json *.h5
+
+prune __pycache__
+prune *.pyc
+prune .pytest_cache
+prune .coverage
+prune htmlcov
+prune dist
+prune build
+prune *.egg-info

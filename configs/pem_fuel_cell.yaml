@@ -1,0 +1,26 @@
+# PEM Fuel Cell / Electrolyzer Configuration
+
+environment:
+  name: pem_fuel_cell
+  membrane: Nafion_117
+  temperature: 353.15
+  current_density: 1.5
+  relative_humidity: 0.85
+
+transport:
+  lfi_threshold: 0.50
+  electroneutrality: true
+
+descriptors:
+  weights:
+    nifp: 0.26
+    dhct: 0.22
+    rkt: 0.20
+    msc: 0.20
+    icfd: 0.07
+    ntii: 0.05
+
+specific:
+  hydrogen_pressure: 2.0
+  oxygen_pressure: 2.0
+  membrane_thickness: 183

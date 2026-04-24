@@ -1,0 +1,33 @@
+# ION-Logic Core Requirements
+
+# Core scientific computing
+numpy>=1.24.0
+scipy>=1.10.0
+pandas>=2.0.0
+
+# Machine Learning / AI
+torch>=2.1.0
+torchdiffeq>=0.2.3
+xgboost>=2.0.0
+scikit-learn>=1.3.0
+
+# Physics-Informed Neural Networks
+jax>=0.4.25
+jaxlib>=0.4.25
+optax>=0.1.7
+
+# Electrochemical Impedance Spectroscopy
+impedance>=0.4.1
+
+# Data processing
+h5py>=3.9.0
+pydantic>=2.5.0
+
+# Visualization
+matplotlib>=3.7.0
+plotly>=5.17.0
+
+# Utilities
+python-dotenv>=1.0.0
+tqdm>=4.65.0
+joblib>=1.3.0

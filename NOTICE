@@ -1,0 +1,22 @@
+ION-Logic
+Copyright (c) 2026 Samir Baladi (Ronin Institute / Rite of Renaissance)
+DOI: 10.5281/zenodo.19702569
+
+This product includes software developed by:
+- PyTorch (BSD-style license)
+- JAX (Apache 2.0 license)
+- XGBoost (Apache 2.0 license)
+- SciPy (BSD 3-Clause)
+- NumPy (BSD 3-Clause)
+- impedance.py (MIT license)
+
+This product includes data from:
+- 42 electrochemical monitoring platforms (used with permission)
+- Battery Archive (INL) - open access
+- Materials Project (Lawrence Berkeley National Lab) - open access
+- Membrane Society Journals - open access
+
+The Lambda-Flow Index (LFI) and six physico-informational descriptors
+(NIFP, DHCT, RKT, MSC, ICFD, NTII) are original contributions.
+
+"Information flows through ions. ION-Logic is the conductor of the chemical current."
